@@ -21,6 +21,9 @@
   <meta property="og:image:alt" content="Lúcio Müller, psicoterapeuta e hipnoterapeuta em Canoas/RS">
   <meta name="twitter:card" content="summary_large_image">
 
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.zap-fixo.escondido { transform: none; opacity: 1; pointer-events: auto; }</style></noscript>
+
   <link rel="icon" href="fotos/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="fotos/apple-touch-icon.png">
 
@@ -37,7 +40,7 @@
     "@type": "ProfessionalService",
     "name": "Lúcio Müller | Psicoterapeuta e Hipnoterapeuta",
     "alternateName": "Lucio Muller Psicoterapeuta e Hipnoterapeuta",
-    "description": "Psicoterapia e hipnose clínica para adultos, com foco em quem decide sob pressão. Online e presencial no Centro de Canoas/RS.",
+    "description": "Psicoterapia e hipnose clínica, com foco em quem decide sob pressão. Online e presencial no Centro de Canoas/RS.",
     "url": "https://thallesyy.github.io/lucio-muller/",
     "image": "https://thallesyy.github.io/lucio-muller/fotos/lucio-840.jpg",
     "telephone": "+55 51 99841-5531",
@@ -751,7 +754,7 @@
             <div class="fotos-local">
               <figure>
                 <img src="fotos/sala-720.webp" width="720" height="540" loading="lazy" alt="Sala de atendimento com mesa de madeira clara, cadeiras e luminárias">
-                <figcaption>A sala de atendimento</figcaption>
+                <figcaption>A sala de atendimento <span class="preencher">foto de 2024: confirmar</span></figcaption>
               </figure>
               <figure>
                 <img src="fotos/predio-720.webp" width="720" height="540" loading="lazy" alt="Fachada do prédio na Avenida Inconfidência, 650, com plantas na entrada">
@@ -767,8 +770,8 @@
             <h4>Bom saber</h4>
             <ul class="lista-simples">
               <li>Atendimento sempre com hora marcada</li>
-              <li>Estacionamento pago na rua</li>
-              <li>Estacionamento acessível para cadeira de rodas</li>
+              <li>Estacionamento pago na rua <span class="preencher">confirmar</span></li>
+              <li>Estacionamento acessível para cadeira de rodas <span class="preencher">confirmar</span></li>
             </ul>
           </div>
 
@@ -806,7 +809,7 @@
           <p class="rotulo">Sobre mim</p>
           <h2 id="sobre-titulo">Eu conheço a pressão por dentro</h2>
           <p class="lead">Me chamo Lúcio Müller. Sou psicoterapeuta e hipnoterapeuta e atendo em Canoas e online.</p>
-          <p>Antes da clínica, tive uma carreira empresarial em vários ramos. Em 2014, depois de anos de dedicação intensa, veio uma crise que mudou o meu caminho: enfrentei a ansiedade, a depressão e o esgotamento mental. Foi essa experiência que me levou a estudar a mente a fundo.</p>
+          <p>Antes da clínica, tive uma carreira empresarial em vários ramos. Em 2014, depois de anos de dedicação intensa, veio uma crise que mudou o meu caminho: enfrentei a ansiedade, a depressão e o esgotamento mental. Foi essa experiência que me levou a estudar a mente a fundo. <span class="preencher">confirmar se quer este trecho</span></p>
           <p>Fiz formação em Psicanálise, Hipnose, Programação Neurolinguística, Coaching e Inteligência Emocional, e comecei a atender em clínicas como psicoterapeuta e hipnoterapeuta.</p>
           <p>Hoje me dedico em especial a empresários e a quem decide sob pressão. Acredito que ter sucesso nos negócios não precisa custar a saúde mental nem os relacionamentos.</p>
           <p class="assinatura">Entender-se é libertar-se.</p>
@@ -847,7 +850,7 @@
           </details>
           <details>
             <summary>Atende adolescentes?</summary>
-            <p>Sim. Atendo adultos e adolescentes.</p>
+            <p>Sim. Atendo adultos e adolescentes. <span class="preencher">confirmar</span></p>
           </details>
           <details>
             <summary>Qual é a sua formação?</summary>
@@ -907,7 +910,7 @@
     </div>
   </footer>
 
-  <div class="zap-fixo" id="zap-fixo">
+  <div class="zap-fixo escondido" id="zap-fixo">
     <a class="botao" href="https://wa.me/5551998415531?text=Oi%2C%20L%C3%BAcio%21%20Vi%20seu%20site%20e%20queria%20agendar%20uma%20Sess%C3%A3o%20de%20Mapeamento." target="_blank" rel="noopener">
       <svg aria-hidden="true"><use href="#i-zap"/></svg>Conversar no WhatsApp
     </a>
@@ -1026,8 +1029,8 @@
       var fixo = document.getElementById('zap-fixo');
       var topo = document.getElementById('topo');
       var contato = document.getElementById('contato');
+      if (fixo && !(temIO && topo && contato)) fixo.classList.remove('escondido');
       if (temIO && fixo && topo && contato) {
-        fixo.classList.add('escondido');
         var noTopo = true, noContato = false;
         var ver = function () { fixo.classList.toggle('escondido', noTopo || noContato); };
         new IntersectionObserver(function (e) { noTopo = e[0].isIntersecting; ver(); }, { rootMargin: '-120px 0px 0px 0px' }).observe(topo);
